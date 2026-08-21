@@ -3,919 +3,2830 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>甜蜜點 烘焙 - 雲端多人同步團購點餐系統</title>
+
+  <title>甜蜜點 烘焙｜團購點餐系統</title>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  >
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
     body {
       font-family: 'Noto Sans TC', sans-serif;
       background-color: #FAF6F0;
     }
+
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
     }
+
     .custom-scrollbar::-webkit-scrollbar-track {
       background: #f1f1f1;
     }
+
     .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #c5a880;
       border-radius: 4px;
     }
-    .glass-effect {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-    }
   </style>
 </head>
-<body class="text-stone-800 min-h-screen flex flex-col pb-16">
 
-  <!-- 頁首 Header -->
-  <header class="bg-[#7A4B3A] text-white shadow-md sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <div class="flex items-center space-x-3 cursor-pointer" onclick="window.location.reload()">
-        <span class="text-3xl animate-bounce">🥯</span>
-        <div>
-          <h1 class="text-xl font-black tracking-wide">甜蜜點 烘焙 MY SWEET SPOT</h1>
-          <p class="text-xs text-amber-200">☁️ 雲端多人即時同步團購點餐系統</p>
-        </div>
+<body class="text-stone-800 min-h-screen flex flex-col pb-12">
+
+<!-- =========================================================
+     Header
+========================================================= -->
+
+<header class="bg-[#7A4B3A] text-white shadow-md sticky top-0 z-50">
+
+  <div class="max-w-5xl mx-auto px-4 py-3
+              flex flex-col sm:flex-row
+              justify-between items-center gap-3">
+
+    <div class="flex items-center space-x-3">
+
+      <span class="text-3xl">🥯</span>
+
+      <div>
+        <h1 class="text-xl font-bold tracking-wide">
+          甜蜜點 烘焙 MY SWEET SPOT
+        </h1>
+
+        <p class="text-xs text-amber-200">
+          ☁️ 雲端多人即時同步點餐系統
+        </p>
       </div>
-      <div class="flex items-center gap-2">
-        <div id="roomBadge" class="bg-amber-900/60 text-amber-100 text-xs px-3 py-1.5 rounded-xl border border-amber-600/40 flex items-center gap-2">
-          <i class="fa-solid fa-cloud text-amber-300"></i>
-          <span>團購房號：<strong id="currentRoomText" class="text-white font-bold text-sm">default</strong></span>
-        </div>
-        <button onclick="shareRoomLink()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="複製邀請連結">
-          <i class="fa-solid fa-share-nodes"></i>
-          <span class="hidden sm:inline">分享</span>
-        </button>
-        <button onclick="changeRoom()" class="bg-amber-700 hover:bg-amber-800 text-white text-xs px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="切換/新建團購房間">
-          <i class="fa-solid fa-arrows-rotate"></i>
-          <span>換房間</span>
-        </button>
-      </div>
+
     </div>
-  </header>
 
-  <!-- 主要內容區 -->
-  <main class="max-w-5xl mx-auto px-4 mt-6 flex-grow w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="flex items-center gap-2">
 
-    <!-- 左側：點餐區 -->
-    <section class="lg:col-span-7 space-y-6">
-      
-      <!-- 點購人基本資料卡片 -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/80">
-        <label for="userName" class="block font-bold text-base text-[#7A4B3A] mb-2 flex items-center justify-between">
-          <span class="flex items-center gap-2">
-            <i class="fa-solid fa-user-pen"></i> 請輸入您的名字 / 稱呼：
-          </span>
-          <span class="text-xs text-stone-400 font-normal">* 送出點餐時必填</span>
-        </label>
-        <div class="relative">
-          <input type="text" id="userName" placeholder="例如：小明、陳小姐、研發部 - Alex" class="w-full px-4 py-2.5 pl-10 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A4B3A] text-base bg-stone-50 transition">
-          <i class="fa-solid fa-signature absolute left-3.5 top-3.5 text-stone-400"></i>
-        </div>
+      <div
+        class="bg-amber-800/80
+               text-amber-100
+               text-xs
+               px-3 py-1.5
+               rounded-lg
+               border border-amber-600/50
+               flex items-center gap-1.5"
+      >
+
+        <i class="fa-solid fa-cloud text-amber-300"></i>
+
+        <span>
+          團購房號：
+          <strong
+            id="currentRoomText"
+            class="text-white text-sm"
+          >
+            default
+          </strong>
+        </span>
+
       </div>
 
-      <!-- 菜單篩選與搜尋 -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200/80 space-y-3">
-        <div class="relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-stone-400"></i>
-          <input type="text" id="searchInput" oninput="filterMenu()" placeholder="搜尋麵包、貝果、塔類名稱..." class="w-full pl-10 pr-4 py-2 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A4B3A] text-sm bg-stone-50 transition">
-        </div>
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          <button onclick="filterDiet('all')" class="diet-btn active bg-[#7A4B3A] text-white px-3.5 py-1.5 rounded-full font-medium transition shadow-sm" data-diet="all">全部品項</button>
-          <button onclick="filterDiet('奶素')" class="diet-btn bg-stone-100 text-stone-600 hover:bg-stone-200 px-3 py-1.5 rounded-full font-medium transition" data-diet="奶素">奶素</button>
-          <button onclick="filterDiet('蛋奶素')" class="diet-btn bg-stone-100 text-stone-600 hover:bg-stone-200 px-3 py-1.5 rounded-full font-medium transition" data-diet="蛋奶素">蛋奶素</button>
-          <button onclick="filterDiet('五辛素')" class="diet-btn bg-stone-100 text-stone-600 hover:bg-stone-200 px-3 py-1.5 rounded-full font-medium transition" data-diet="五辛素">五辛素</button>
-          <button onclick="filterDiet('葷')" class="diet-btn bg-stone-100 text-stone-600 hover:bg-stone-200 px-3 py-1.5 rounded-full font-medium transition" data-diet="葷">葷</button>
-        </div>
-      </div>
+      <button
+        onclick="changeRoom()"
+        class="bg-amber-600
+               hover:bg-amber-700
+               text-white
+               text-xs
+               px-2.5 py-1.5
+               rounded-lg
+               transition"
+      >
+        <i class="fa-solid fa-arrows-rotate mr-1"></i>
+        換房間
+      </button>
 
-      <!-- 菜單列表 Container -->
-      <div id="menuContainer" class="space-y-6">
-        <!-- JS 動態生成菜單 -->
-      </div>
-
-      <!-- 暫存個人選單面板 Floating Bar -->
-      <div class="glass-effect rounded-2xl p-4 border border-amber-200/80 sticky bottom-4 shadow-xl flex items-center justify-between z-30">
-        <div>
-          <p class="text-xs text-stone-500 font-medium flex items-center gap-1">
-            <span>個人已選</span>
-            <span id="currentPersonCount" class="bg-amber-200 text-amber-900 font-bold px-1.5 py-0.5 rounded-full text-[10px]">0 件</span>
-          </p>
-          <p class="text-2xl font-black text-[#7A4B3A]">$ <span id="currentPersonTotal">0</span></p>
-        </div>
-        <button id="submitBtn" onclick="submitPersonOrder()" class="bg-[#7A4B3A] hover:bg-[#60392B] text-white font-bold px-6 py-3 rounded-xl transition shadow-md active:scale-95 flex items-center gap-2">
-          <i class="fa-solid fa-cloud-arrow-up"></i>
-          <span>送出並同步到雲端</span>
-        </button>
-      </div>
-
-    </section>
-
-    <!-- 右側：雲端團購總計與結算區 -->
-    <section id="summarySection" class="lg:col-span-5 space-y-6">
-      
-      <!-- 運費優惠提示卡 -->
-      <div class="bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-2xl p-4 shadow-md border border-amber-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="font-bold text-sm flex items-center gap-1.5"><i class="fa-solid fa-truck-fast"></i> 冷凍宅配運費進度</span>
-          <span id="shippingBadge" class="text-xs bg-white text-amber-800 font-bold px-2 py-0.5 rounded-full shadow-sm">滿 $1500 免運</span>
-        </div>
-        <div class="w-full bg-amber-800/40 rounded-full h-3 overflow-hidden p-0.5">
-          <div id="shippingBar" class="bg-amber-100 h-full rounded-full transition-all duration-500 shadow-inner" style="width: 0%"></div>
-        </div>
-        <p id="shippingHint" class="text-xs mt-2 text-amber-100 text-right font-medium">整團還差 $1500 享免運</p>
-      </div>
-
-      <!-- 雲端團購訂單總覽面板 -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/80">
-        
-        <div class="border-b pb-3 mb-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold text-[#7A4B3A] flex items-center gap-2">
-              <i class="fa-solid fa-users text-amber-700"></i> 全員雲端點餐明細
-            </h2>
-            <span class="text-xs text-emerald-600 font-medium flex items-center gap-1.5 bg-emerald-50 px-2 py-1 rounded-full border border-emerald-200">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 即時同步中
-            </span>
-          </div>
-
-          <!-- 檢視模式切換 Tab (按成員 vs 按品項) -->
-          <div class="flex bg-stone-100 p-1 rounded-xl mt-3 text-xs font-medium">
-            <button id="viewByMemberBtn" onclick="toggleSummaryView('member')" class="flex-1 py-1.5 rounded-lg bg-white text-[#7A4B3A] shadow-sm font-bold transition">
-              <i class="fa-solid fa-user-group mr-1"></i>依成員顯示
-            </button>
-            <button id="viewByItemBtn" onclick="toggleSummaryView('item')" class="flex-1 py-1.5 rounded-lg text-stone-500 hover:text-stone-800 transition">
-              <i class="fa-solid fa-boxes-stacked mr-1"></i>依品項統計 (店家下單)
-            </button>
-          </div>
-        </div>
-
-        <!-- 依成員顯示區 -->
-        <div id="ordersListMember" class="space-y-3 max-h-[400px] overflow-y-auto pr-1 custom-scrollbar">
-          <div class="text-center py-8 text-stone-400 text-sm">
-            <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-stone-300"></i>
-            <p>正在同步雲端資料...</p>
-          </div>
-        </div>
-
-        <!-- 依品項總計顯示區 (預設隱藏) -->
-        <div id="ordersListItem" class="hidden space-y-2 max-h-[400px] overflow-y-auto pr-1 custom-scrollbar">
-          <!-- 動態渲染 -->
-        </div>
-
-        <!-- 金額總計總結區 -->
-        <div class="border-t border-stone-200 mt-4 pt-4 space-y-2 text-sm bg-stone-50 p-3.5 rounded-xl">
-          <div class="flex justify-between text-stone-600">
-            <span>餐點金額小計</span>
-            <span class="font-semibold">$ <span id="subtotalAmount">0</span></span>
-          </div>
-          <div class="flex justify-between text-stone-600">
-            <span>冷凍宅配運費</span>
-            <span id="shippingFeeText" class="font-semibold">$ 200</span>
-          </div>
-          <div class="flex justify-between text-lg font-black text-[#7A4B3A] pt-2 border-t border-stone-200">
-            <span>整筆團購總金額</span>
-            <span>$ <span id="grandTotalAmount">0</span></span>
-          </div>
-        </div>
-
-        <!-- 功能操作按鈕 -->
-        <div class="mt-5 space-y-2">
-          <button onclick="copyLineSummary()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow active:scale-98">
-            <i class="fa-brands fa-line text-lg"></i>
-            <span>複製 LINE 團購彙整文字</span>
-          </button>
-          <button onclick="confirmClearRoom()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-medium py-2 px-4 rounded-xl transition text-xs flex items-center justify-center gap-2 border border-rose-200">
-            <i class="fa-solid fa-trash-can"></i>
-            <span>清空本房間所有訂單</span>
-          </button>
-        </div>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- Modal 對話方塊 (代替預設 alert/confirm) -->
-  <div id="customModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
-    <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl transform scale-95 transition-transform duration-200 space-y-4" id="modalContent">
-      <h3 id="modalTitle" class="text-lg font-bold text-stone-800 flex items-center gap-2">
-        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> 提示
-      </h3>
-      <p id="modalMessage" class="text-sm text-stone-600 leading-relaxed"></p>
-      <div class="flex justify-end gap-2 pt-2" id="modalActions">
-        <button id="modalCancelBtn" class="px-4 py-2 rounded-xl text-stone-500 text-sm hover:bg-stone-100">取消</button>
-        <button id="modalConfirmBtn" class="px-4 py-2 bg-[#7A4B3A] text-white text-sm rounded-xl font-bold hover:bg-[#60392B]">確定</button>
-      </div>
     </div>
+
   </div>
 
-  <!-- Toast 訊息通知 -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-stone-800/90 text-white px-4 py-3 rounded-xl shadow-xl transition-all opacity-0 pointer-events-none z-50 flex items-center gap-2 text-sm backdrop-blur-sm transform translate-y-2">
-    <i class="fa-solid fa-circle-check text-emerald-400"></i>
-    <span id="toastMsg">成功更新</span>
+</header>
+
+
+<!-- =========================================================
+     Main
+========================================================= -->
+
+<main
+  class="max-w-5xl mx-auto px-4 mt-6
+         flex-grow w-full
+         grid grid-cols-1 md:grid-cols-12
+         gap-6"
+>
+
+
+<!-- =========================================================
+     左側：點餐區
+========================================================= -->
+
+<section class="md:col-span-7 space-y-6">
+
+
+<!-- 使用者名稱 -->
+
+<div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200">
+
+  <label
+    for="userName"
+    class="block
+           font-bold
+           text-lg
+           text-[#7A4B3A]
+           mb-2
+           flex items-center gap-2"
+  >
+
+    <i class="fa-solid fa-user-pen"></i>
+
+    請輸入您的名字 / 稱呼：
+
+  </label>
+
+  <input
+    type="text"
+    id="userName"
+    placeholder="例如：小明、陳小姐"
+    autocomplete="name"
+    class="w-full
+           px-4 py-2.5
+           border border-stone-300
+           rounded-xl
+           focus:outline-none
+           focus:ring-2
+           focus:ring-[#7A4B3A]
+           text-base
+           bg-stone-50"
+  >
+
+</div>
+
+
+<!-- 搜尋與分類 -->
+
+<div
+  class="bg-white
+         rounded-2xl
+         p-4
+         shadow-sm
+         border border-stone-200
+         space-y-3"
+>
+
+  <div class="relative">
+
+    <i
+      class="fa-solid fa-magnifying-glass
+             absolute left-3.5 top-3
+             text-stone-400"
+    ></i>
+
+    <input
+      type="text"
+      id="searchInput"
+      oninput="filterMenu()"
+      placeholder="搜尋品項名稱..."
+      class="w-full
+             pl-10 pr-4 py-2
+             border border-stone-200
+             rounded-xl
+             focus:outline-none
+             focus:ring-2
+             focus:ring-[#7A4B3A]
+             text-sm
+             bg-stone-50"
+    >
+
   </div>
 
-  <!-- Firebase SDK 模組 (雲端即時同步) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // 全品項菜單資料庫
-    const menuData = [
+  <div class="flex flex-wrap gap-1.5 text-xs">
+
+    <button
+      onclick="filterDiet('all')"
+      data-diet="all"
+      class="diet-btn
+             bg-[#7A4B3A]
+             text-white
+             px-3 py-1
+             rounded-full
+             font-medium"
+    >
+      全部
+    </button>
+
+    <button
+      onclick="filterDiet('奶素')"
+      data-diet="奶素"
+      class="diet-btn
+             bg-stone-100
+             text-stone-600
+             px-3 py-1
+             rounded-full
+             font-medium"
+    >
+      奶素
+    </button>
+
+    <button
+      onclick="filterDiet('蛋奶素')"
+      data-diet="蛋奶素"
+      class="diet-btn
+             bg-stone-100
+             text-stone-600
+             px-3 py-1
+             rounded-full
+             font-medium"
+    >
+      蛋奶素
+    </button>
+
+    <button
+      onclick="filterDiet('五辛素')"
+      data-diet="五辛素"
+      class="diet-btn
+             bg-stone-100
+             text-stone-600
+             px-3 py-1
+             rounded-full
+             font-medium"
+    >
+      五辛素
+    </button>
+
+    <button
+      onclick="filterDiet('葷')"
+      data-diet="葷"
+      class="diet-btn
+             bg-stone-100
+             text-stone-600
+             px-3 py-1
+             rounded-full
+             font-medium"
+    >
+      葷
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- 菜單 -->
+
+<div id="menuContainer" class="space-y-6"></div>
+
+
+<!-- 個人小計 -->
+
+<div
+  class="bg-amber-50
+         rounded-2xl
+         p-4
+         border border-amber-200
+         sticky bottom-4
+         shadow-lg
+         flex items-center
+         justify-between
+         z-40"
+>
+
+  <div>
+
+    <p class="text-xs text-amber-800 font-medium">
+      個人小計金額
+    </p>
+
+    <p class="text-xl font-bold text-[#7A4B3A]">
+      $ <span id="currentPersonTotal">0</span>
+    </p>
+
+  </div>
+
+
+  <button
+    id="submitBtn"
+    onclick="submitPersonOrder()"
+    class="bg-[#7A4B3A]
+           hover:bg-[#60392B]
+           text-white
+           font-bold
+           px-6 py-2.5
+           rounded-xl
+           transition
+           shadow
+           flex items-center gap-2"
+  >
+
+    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+    <span>送出並同步到雲端</span>
+
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     右側：團購總覽
+========================================================= -->
+
+<section class="md:col-span-5 space-y-6">
+
+
+<!-- 運費 -->
+
+<div
+  class="bg-gradient-to-r
+         from-amber-500
+         to-amber-600
+         text-white
+         rounded-2xl
+         p-4
+         shadow
+         border border-amber-600"
+>
+
+  <div class="flex items-center justify-between mb-2">
+
+    <span
+      class="font-bold
+             text-sm
+             flex items-center gap-1.5"
+    >
+
+      <i class="fa-solid fa-truck-fast"></i>
+
+      冷凍宅配運費說明
+
+    </span>
+
+
+    <span
+      id="shippingBadge"
+      class="text-xs
+             bg-white
+             text-amber-800
+             font-bold
+             px-2 py-0.5
+             rounded-full"
+    >
+      滿 $1500 免運
+    </span>
+
+  </div>
+
+
+  <div
+    class="w-full
+           bg-amber-700/50
+           rounded-full
+           h-2.5
+           overflow-hidden"
+  >
+
+    <div
+      id="shippingBar"
+      class="bg-white
+             h-2.5
+             rounded-full
+             transition-all duration-300"
+      style="width:0%"
+    ></div>
+
+  </div>
+
+
+  <p
+    id="shippingHint"
+    class="text-xs
+           mt-2
+           text-amber-100
+           text-right"
+  >
+    還差 $1500 享免運
+  </p>
+
+</div>
+
+
+<!-- 團購總覽 -->
+
+<div
+  class="bg-white
+         rounded-2xl
+         p-5
+         shadow-sm
+         border border-stone-200"
+>
+
+  <h2
+    class="text-lg
+           font-bold
+           text-[#7A4B3A]
+           mb-4
+           border-b
+           pb-2
+           flex
+           items-center
+           justify-between"
+  >
+
+    <span class="flex items-center gap-2">
+
+      <i class="fa-solid fa-users text-amber-700"></i>
+
+      全員雲端點餐明細
+
+    </span>
+
+
+    <span
+      id="syncStatus"
+      class="text-xs
+             text-emerald-600
+             font-normal
+             flex items-center gap-1"
+    >
+
+      <span
+        class="w-2 h-2
+               rounded-full
+               bg-emerald-500
+               animate-ping"
+      ></span>
+
+      即時同步中
+
+    </span>
+
+  </h2>
+
+
+  <div
+    id="ordersList"
+    class="space-y-4
+           max-h-[420px]
+           overflow-y-auto
+           pr-1
+           custom-scrollbar"
+  >
+
+    <div
+      class="text-center
+             py-8
+             text-stone-400
+             text-sm"
+    >
+
+      <i
+        class="fa-solid
+               fa-spinner
+               fa-spin
+               text-2xl
+               mb-2
+               text-stone-300"
+      ></i>
+
+      <p>正在同步雲端資料...</p>
+
+    </div>
+
+  </div>
+
+
+<!-- 金額 -->
+
+<div
+  class="border-t
+         border-stone-200
+         mt-4
+         pt-4
+         space-y-2
+         text-sm"
+>
+
+  <div class="flex justify-between text-stone-600">
+
+    <span>餐點金額合計</span>
+
+    <span>
+      $ <span id="subtotalAmount">0</span>
+    </span>
+
+  </div>
+
+
+  <div class="flex justify-between text-stone-600">
+
+    <span>宅配運費</span>
+
+    <span id="shippingFeeText">
+      $ 0
+    </span>
+
+  </div>
+
+
+  <div
+    class="flex
+           justify-between
+           text-lg
+           font-bold
+           text-[#7A4B3A]
+           pt-2
+           border-t
+           border-stone-100"
+  >
+
+    <span>整筆總金額</span>
+
+    <span>
+      $ <span id="grandTotalAmount">0</span>
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- 按鈕 -->
+
+<div class="mt-5 space-y-2">
+
+  <button
+    onclick="copyLineSummary()"
+    class="w-full
+           bg-emerald-600
+           hover:bg-emerald-700
+           text-white
+           font-bold
+           py-2.5
+           px-4
+           rounded-xl
+           transition
+           flex
+           items-center
+           justify-center
+           gap-2
+           shadow"
+  >
+
+    <i class="fa-brands fa-line text-lg"></i>
+
+    複製 LINE 團購彙整文字
+
+  </button>
+
+
+  <button
+    onclick="clearRoomOrders()"
+    class="w-full
+           bg-red-50
+           hover:bg-red-100
+           text-red-600
+           font-medium
+           py-2
+           px-4
+           rounded-xl
+           transition
+           text-xs
+           flex
+           items-center
+           justify-center
+           gap-2
+           border border-red-200"
+  >
+
+    <i class="fa-solid fa-trash-can"></i>
+
+    清空本房間所有訂單
+
+  </button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- Toast -->
+
+<div
+  id="toast"
+  class="fixed
+         bottom-6
+         right-6
+         bg-stone-800
+         text-white
+         px-4 py-3
+         rounded-xl
+         shadow-xl
+         transition
+         opacity-0
+         pointer-events-none
+         z-50
+         flex
+         items-center
+         gap-2
+         text-sm"
+>
+
+  <i
+    class="fa-solid
+           fa-circle-check
+           text-emerald-400"
+  ></i>
+
+  <span id="toastMsg">
+    成功更新
+  </span>
+
+</div>
+
+
+<!-- =========================================================
+     Firebase
+========================================================= -->
+
+<script type="module">
+
+/* =========================================================
+   Firebase SDK
+========================================================= */
+
+import {
+  initializeApp
+} from
+"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInAnonymously,
+  onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  doc,
+  setDoc,
+  deleteDoc,
+  onSnapshot
+} from
+"https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+
+/* =========================================================
+   你的 Firebase 設定
+   已經直接放進來
+========================================================= */
+
+const firebaseConfig = {
+
+  apiKey:
+    "AIzaSyBMgs-83pVkNVN7pvWXtMMuDmF9OHNBFKM",
+
+  authDomain:
+    "sweetspot-group-order.firebaseapp.com",
+
+  projectId:
+    "sweetspot-group-order",
+
+  storageBucket:
+    "sweetspot-group-order.firebasestorage.app",
+
+  messagingSenderId:
+    "822921317100",
+
+  appId:
+    "1:822921317100:web:7a70e76271f7fa2c82b3c9"
+
+};
+
+
+/* 初始化 Firebase */
+
+const app =
+  initializeApp(firebaseConfig);
+
+const auth =
+  getAuth(app);
+
+const db =
+  getFirestore(app);
+
+
+/* =========================================================
+   系統設定
+========================================================= */
+
+const APP_ID =
+  "sweetspot-group-order";
+
+const FREE_SHIPPING =
+  1500;
+
+const SHIPPING_FEE =
+  200;
+
+
+/* =========================================================
+   菜單
+========================================================= */
+
+const menuData = [
+
+  {
+    category: "期間限定 | 獨家新品",
+    icon: "fa-fire-flame-curved",
+
+    items: [
+
       {
-        category: "期間限定 | 獨家新品",
-        icon: "fa-fire-flame-curved",
-        items: [
-          { name: "草莓起司甜夢", price: 120, diet: "奶素" },
-          { name: "濃生巧72•白蘭地無花果(含酒)", price: 135, diet: "奶素" },
-          { name: "蜜柑焙茶生乳酪", price: 120, diet: "蛋奶素" },
-          { name: "開心杜拜巧克力星球貝果", price: 130, diet: "奶素" }
-        ]
+        name: "草莓起司甜夢",
+        price: 120,
+        diet: "奶素"
       },
+
       {
-        category: "日式Q胖貝果",
-        icon: "fa-cookie",
-        items: [
-          { name: "經典原味貝果", price: 48, diet: "奶素" },
-          { name: "爆餡芝麻貝果", price: 60, diet: "奶素" },
-          { name: "經典蔓越莓乳酪貝果", price: 66, diet: "奶素" },
-          { name: "宇治抹茶紅豆乳酪貝果", price: 72, diet: "奶素" },
-          { name: "宇治抹茶乳酪貝果", price: 68, diet: "奶素" },
-          { name: "巧克力豆豆貝果", price: 65, diet: "奶素" },
-          { name: "雙層起司香料貝果", price: 65, diet: "五辛素" },
-          { name: "黑胡椒起司火腿貝果", price: 68, diet: "葷" },
-          { name: "唐寧伯爵蜜桃奶油貝果", price: 73, diet: "奶素" },
-          { name: "巴蜀麻奶油牛肉貝果", price: 80, diet: "葷" },
-          { name: "特A加州葡萄奶酥貝果", price: 65, diet: "奶素" },
-          { name: "墨西哥番茄辣起司貝果", price: 63, diet: "五辛素" },
-          { name: "焦糖脆脆花生巧克力榛果貝果", price: 75, diet: "奶素" },
-          { name: "濟州島柚子茶乳酪貝果", price: 68, diet: "奶素" },
-          { name: "西雅圖焦糖海鹽摩卡核桃貝果", price: 68, diet: "奶素" },
-          { name: "富士蘋果蜜茶乳酪貝果", price: 70, diet: "奶素" },
-          { name: "清爽藍莓優格貝果", price: 70, diet: "奶素" },
-          { name: "今川燒紅豆奶油貝果", price: 65, diet: "蛋奶素" },
-          { name: "經典復刻 | 紅寶石雙莓貝果", price: 58, diet: "奶素" }
-        ]
+        name: "濃生巧72•白蘭地無花果(含酒)",
+        price: 135,
+        diet: "奶素"
       },
+
       {
-        category: "劇情系甜點 現正熱映!",
-        icon: "fa-film",
-        items: [
-          { name: "咖啡焦糖海鹽達克瓦茲", price: 70, diet: "蛋奶素" },
-          { name: "玫瑰荔枝莓果達克瓦茲", price: 75, diet: "葷" },
-          { name: "炙燒榛果帕林內達克瓦茲", price: 80, diet: "蛋奶素" },
-          { name: "可可抹茶森林達克瓦茲(含酒)", price: 95, diet: "蛋奶素" },
-          { name: "昭和之抹茶茶胡桃塔", price: 105, diet: "葷" },
-          { name: "70%可可伊斯尼焦糖奶油塔(含酒)", price: 105, diet: "蛋奶素" },
-          { name: "鹽之花法式焦糖手炒堅果塔", price: 100, diet: "蛋奶素" }
-        ]
+        name: "蜜柑焙茶生乳酪",
+        price: 120,
+        diet: "蛋奶素"
       },
+
       {
-        category: "點甜甜 經典必BUY!",
-        icon: "fa-heart",
-        items: [
-          { name: "啃心球•杜拜開心果脆心", price: 120, diet: "葷" },
-          { name: "姆姆也瘋狂紅豆純黃蛋塔", price: 70, diet: "蛋奶素" },
-          { name: "海鹽巧克力流心塔", price: 68, diet: "蛋奶素" },
-          { name: "濃芋Q心醇蛋塔", price: 68, diet: "蛋奶素" },
-          { name: "德式濃布丁塔", price: 65, diet: "蛋奶素" },
-          { name: "經典美式重乳霜肉桂捲", price: 95, diet: "蛋奶素" },
-          { name: "英式海鹽焦糖核桃肉桂捲", price: 98, diet: "蛋奶素" },
-          { name: "栗蓮蓬 奶油烤年糕4入", price: 95, diet: "蛋奶素" },
-          { name: "栗蓮蓬 可可烤年糕4入", price: 100, diet: "蛋奶素" }
-        ]
+        name: "開心杜拜巧克力星球貝果",
+        price: 130,
+        diet: "奶素"
+      }
+
+    ]
+  },
+
+
+  {
+    category: "日式Q胖貝果",
+    icon: "fa-cookie",
+
+    items: [
+
+      {
+        name: "經典原味貝果",
+        price: 48,
+        diet: "奶素"
       },
+
       {
-        category: "世界探索吐司",
-        icon: "fa-earth-americas",
-        items: [
-          { name: "月光森林藍莓吐司", price: 135, diet: "蛋奶素" },
-          { name: "索羅托檸檬凝乳吐司", price: 120, diet: "蛋奶素" },
-          { name: "韓式蜂蜜烤蒜吐司(附盒)", price: 190, diet: "五辛素" }
-        ]
+        name: "爆餡芝麻貝果",
+        price: 60,
+        diet: "奶素"
       },
+
       {
-        category: "黃心吐司",
-        icon: "fa-bread-slice",
-        items: [
-          { name: "原味吐司", price: 85, diet: "蛋奶素" },
-          { name: "滿滿葡萄吐司", price: 95, diet: "蛋奶素" },
-          { name: "亞麻仁籽吐司", price: 90, diet: "蛋奶素" },
-          { name: "義式香草吐司", price: 95, diet: "蛋奶素" },
-          { name: "芋頭愛蜜粒吐司", price: 100, diet: "蛋奶素" },
-          { name: "葡萄奶酥吐司", price: 110, diet: "蛋奶素" },
-          { name: "蜂蜜紅豆吐司", price: 100, diet: "蛋奶素" },
-          { name: "哈姆芝士火腿吐司", price: 120, diet: "葷" }
-        ]
+        name: "經典蔓越莓乳酪貝果",
+        price: 66,
+        diet: "奶素"
       },
+
       {
-        category: "加購包裝",
-        icon: "fa-box-open",
-        items: [
-          { name: "貝果6入手提禮盒", price: 20, diet: "空盒" },
-          { name: "貪吃貝狗紙袋(中)", price: 7, diet: "紙袋" }
-        ]
-      }
-    ];
+        name: "宇治抹茶紅豆乳酪貝果",
+        price: 72,
+        diet: "奶素"
+      },
 
-    // Firebase 配置初始化
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
-      apiKey: "demo-key",
-      authDomain: "demo.firebaseapp.com",
-      projectId: "demo-app",
-      storageBucket: "demo.appspot.com",
-      messagingSenderId: "123456789",
-      appId: "1:123456789:web:demo"
-    };
+      {
+        name: "宇治抹茶乳酪貝果",
+        price: 68,
+        diet: "奶素"
+      },
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'sweetspot-group-order';
+      {
+        name: "巧克力豆豆貝果",
+        price: 65,
+        diet: "奶素"
+      },
 
-    // 狀態管理
-    let currentUser = null;
-    let currentRoom = "default";
-    let currentQuantities = {};
-    let groupOrders = []; 
-    let unsubscribeSnapshot = null;
-    let activeDietFilter = 'all';
-    let summaryViewMode = 'member'; // 'member' or 'item'
+      {
+        name: "雙層起司香料貝果",
+        price: 65,
+        diet: "五辛素"
+      },
 
-    // 初始化 App
-    window.addEventListener('load', async () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.has('room')) {
-        currentRoom = urlParams.get('room').trim() || "default";
-      }
-      document.getElementById("currentRoomText").innerText = currentRoom;
+      {
+        name: "黑胡椒起司火腿貝果",
+        price: 68,
+        diet: "葷"
+      },
 
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-      } catch (err) {
-        console.warn("Auth initial error fallback:", err);
-      }
+      {
+        name: "唐寧伯爵蜜桃奶油貝果",
+        price: 73,
+        diet: "奶素"
+      },
 
-      onAuthStateChanged(auth, (user) => {
-        currentUser = user;
-        if (user) {
-          setupRealtimeSync();
-        }
-      });
+      {
+        name: "巴蜀麻奶油牛肉貝果",
+        price: 80,
+        diet: "葷"
+      },
 
-      renderMenu();
-    });
+      {
+        name: "特A加州葡萄奶酥貝果",
+        price: 65,
+        diet: "奶素"
+      },
 
-    // 設定 Firebase Firestore 即時同步
-    function setupRealtimeSync() {
-      if (!currentUser) return;
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      {
+        name: "墨西哥番茄辣起司貝果",
+        price: 63,
+        diet: "五辛素"
+      },
 
-      const roomCollectionName = `room_${currentRoom}`;
-      const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', roomCollectionName);
+      {
+        name: "焦糖脆脆花生巧克力榛果貝果",
+        price: 75,
+        diet: "奶素"
+      },
 
-      unsubscribeSnapshot = onSnapshot(ordersRef, (snapshot) => {
-        groupOrders = [];
-        snapshot.forEach((doc) => {
-          groupOrders.push({
-            id: doc.id,
-            ...doc.data()
-          });
-        });
-        updateGroupSummary();
-      }, (error) => {
-        console.error("Firestore 即時監聽錯誤:", error);
-      });
-    }
+      {
+        name: "濟州島柚子茶乳酪貝果",
+        price: 68,
+        diet: "奶素"
+      },
 
-    // 渲染菜單
-    window.renderMenu = function() {
-      const container = document.getElementById("menuContainer");
-      const searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
-      let html = "";
+      {
+        name: "西雅圖焦糖海鹽摩卡核桃貝果",
+        price: 68,
+        diet: "奶素"
+      },
 
-      menuData.forEach((cat) => {
-        const filteredItems = cat.items.filter(item => {
-          const matchQuery = item.name.toLowerCase().includes(searchQuery);
-          const matchDiet = activeDietFilter === 'all' || item.diet === activeDietFilter;
-          return matchQuery && matchDiet;
-        });
+      {
+        name: "富士蘋果蜜茶乳酪貝果",
+        price: 70,
+        diet: "奶素"
+      },
 
-        if (filteredItems.length === 0) return;
+      {
+        name: "清爽藍莓優格貝果",
+        price: 70,
+        diet: "奶素"
+      },
 
-        html += `
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/80">
-            <h3 class="font-bold text-lg text-[#7A4B3A] mb-3 flex items-center gap-2 border-b border-stone-100 pb-2">
-              <i class="fa-solid ${cat.icon} text-amber-600"></i>
-              <span>${cat.category}</span>
-            </h3>
-            <div class="divide-y divide-stone-100">
-        `;
+      {
+        name: "今川燒紅豆奶油貝果",
+        price: 65,
+        diet: "蛋奶素"
+      },
 
-        filteredItems.forEach(item => {
-          const qty = currentQuantities[item.name] || 0;
-          const dietColor = getDietBadgeColor(item.diet);
-
-          html += `
-            <div class="py-3 flex items-center justify-between gap-2">
-              <div class="flex-grow">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-medium text-stone-800 text-sm sm:text-base">${item.name}</span>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${dietColor}">${item.diet}</span>
-                </div>
-                <div class="text-xs text-amber-800 font-bold mt-1">$ ${item.price}</div>
-              </div>
-              
-              <div class="flex items-center space-x-1.5 bg-stone-100 rounded-xl p-1 border border-stone-200">
-                <button onclick="changeQty('${item.name}', -1)" class="w-8 h-8 bg-white text-stone-700 hover:bg-stone-200 rounded-lg font-bold text-sm shadow-sm flex items-center justify-center transition active:scale-95">
-                  <i class="fa-solid fa-minus text-xs"></i>
-                </button>
-                <span class="w-8 text-center text-sm font-bold text-stone-800">${qty}</span>
-                <button onclick="changeQty('${item.name}', 1)" class="w-8 h-8 bg-[#7A4B3A] text-white hover:bg-[#60392B] rounded-lg font-bold text-sm shadow-sm flex items-center justify-center transition active:scale-95">
-                  <i class="fa-solid fa-plus text-xs"></i>
-                </button>
-              </div>
-            </div>
-          `;
-        });
-
-        html += `
-            </div>
-          </div>
-        `;
-      });
-
-      if (html === "") {
-        html = `
-          <div class="bg-white rounded-2xl p-8 text-center text-stone-400 border border-stone-200">
-            <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-stone-300"></i>
-            <p>找不到符合條件的餐點品項</p>
-          </div>
-        `;
+      {
+        name: "經典復刻 | 紅寶石雙莓貝果",
+        price: 58,
+        diet: "奶素"
       }
 
-      container.innerHTML = html;
-      updateCurrentPersonTotal();
-    };
+    ]
+  },
 
-    // 調整選擇數量
-    window.changeQty = function(itemName, delta) {
-      let cur = currentQuantities[itemName] || 0;
-      cur += delta;
-      if (cur <= 0) {
-        delete currentQuantities[itemName];
-      } else {
-        currentQuantities[itemName] = cur;
-      }
-      renderMenu();
-    };
 
-    function updateCurrentPersonTotal() {
-      let total = 0;
-      let count = 0;
-      for (let itemName in currentQuantities) {
-        let price = getItemPrice(itemName);
-        let qty = currentQuantities[itemName];
-        total += price * qty;
-        count += qty;
-      }
-      document.getElementById("currentPersonTotal").innerText = total;
-      document.getElementById("currentPersonCount").innerText = `${count} 件`;
-    }
+  {
+    category: "劇情系甜點 現正熱映!",
+    icon: "fa-film",
 
-    function getItemPrice(itemName) {
-      for (let cat of menuData) {
-        for (let item of cat.items) {
-          if (item.name === itemName) return item.price;
-        }
-      }
-      return 0;
-    }
+    items: [
 
-    function getDietBadgeColor(diet) {
-      switch (diet) {
-        case '奶素': return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
-        case '蛋奶素': return 'bg-amber-100 text-amber-800 border border-amber-200';
-        case '五辛素': return 'bg-purple-100 text-purple-800 border border-purple-200';
-        case '葷': return 'bg-rose-100 text-rose-800 border border-rose-200';
-        default: return 'bg-stone-100 text-stone-600 border border-stone-200';
-      }
-    }
+      {
+        name: "咖啡焦糖海鹽達克瓦茲",
+        price: 70,
+        diet: "蛋奶素"
+      },
 
-    window.filterMenu = function() { renderMenu(); };
+      {
+        name: "玫瑰荔枝莓果達克瓦茲",
+        price: 75,
+        diet: "葷"
+      },
 
-    window.filterDiet = function(diet) {
-      activeDietFilter = diet;
-      document.querySelectorAll('.diet-btn').forEach(btn => {
-        if (btn.dataset.diet === diet) {
-          btn.classList.add('bg-[#7A4B3A]', 'text-white', 'shadow-sm');
-          btn.classList.remove('bg-stone-100', 'text-stone-600');
-        } else {
-          btn.classList.remove('bg-[#7A4B3A]', 'text-white', 'shadow-sm');
-          btn.classList.add('bg-stone-100', 'text-stone-600');
-        }
-      });
-      renderMenu();
-    };
+      {
+        name: "炙燒榛果帕林內達克瓦茲",
+        price: 80,
+        diet: "蛋奶素"
+      },
 
-    // 切換右側顯示模式 (依成員 / 依品項)
-    window.toggleSummaryView = function(mode) {
-      summaryViewMode = mode;
-      const memberBtn = document.getElementById("viewByMemberBtn");
-      const itemBtn = document.getElementById("viewByItemBtn");
-      const memberList = document.getElementById("ordersListMember");
-      const itemList = document.getElementById("ordersListItem");
+      {
+        name: "可可抹茶森林達克瓦茲(含酒)",
+        price: 95,
+        diet: "蛋奶素"
+      },
 
-      if (mode === 'member') {
-        memberBtn.className = "flex-1 py-1.5 rounded-lg bg-white text-[#7A4B3A] shadow-sm font-bold transition";
-        itemBtn.className = "flex-1 py-1.5 rounded-lg text-stone-500 hover:text-stone-800 transition";
-        memberList.classList.remove("hidden");
-        itemList.classList.add("hidden");
-      } else {
-        itemBtn.className = "flex-1 py-1.5 rounded-lg bg-white text-[#7A4B3A] shadow-sm font-bold transition";
-        memberBtn.className = "flex-1 py-1.5 rounded-lg text-stone-500 hover:text-stone-800 transition";
-        itemList.classList.remove("hidden");
-        memberList.classList.add("hidden");
-      }
-    };
+      {
+        name: "昭和之抹茶茶胡桃塔",
+        price: 105,
+        diet: "葷"
+      },
 
-    // 上傳個人訂單至 Firestore
-    window.submitPersonOrder = async function() {
-      if (!currentUser) {
-        showToast("雲端連線中，請稍後再試...");
-        return;
+      {
+        name: "70%可可伊斯尼焦糖奶油塔(含酒)",
+        price: 105,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "鹽之花法式焦糖手炒堅果塔",
+        price: 100,
+        diet: "蛋奶素"
       }
 
-      const nameInput = document.getElementById("userName");
-      const name = nameInput.value.trim();
+    ]
+  },
 
-      if (!name) {
-        showToast("請輸入您的姓名 / 稱呼！");
-        nameInput.focus();
-        return;
+
+  {
+    category: "點甜甜 經典必BUY!",
+    icon: "fa-heart",
+
+    items: [
+
+      {
+        name: "啃心球•杜拜開心果脆心",
+        price: 120,
+        diet: "葷"
+      },
+
+      {
+        name: "姆姆也瘋狂紅豆純黃蛋塔",
+        price: 70,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "海鹽巧克力流心塔",
+        price: 68,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "濃芋Q心醇蛋塔",
+        price: 68,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "德式濃布丁塔",
+        price: 65,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "經典美式重乳霜肉桂捲",
+        price: 95,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "英式海鹽焦糖核桃肉桂捲",
+        price: 98,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "栗蓮蓬 奶油烤年糕4入",
+        price: 95,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "栗蓮蓬 可可烤年糕4入",
+        price: 100,
+        diet: "蛋奶素"
       }
 
-      const selectedItems = [];
-      for (let itemName in currentQuantities) {
-        const qty = currentQuantities[itemName];
-        if (qty > 0) {
-          selectedItems.push({
-            name: itemName,
-            price: getItemPrice(itemName),
-            qty: qty
-          });
-        }
+    ]
+  },
+
+
+  {
+    category: "世界探索吐司",
+    icon: "fa-earth-americas",
+
+    items: [
+
+      {
+        name: "月光森林藍莓吐司",
+        price: 135,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "索羅托檸檬凝乳吐司",
+        price: 120,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "韓式蜂蜜烤蒜吐司(附盒)",
+        price: 190,
+        diet: "五辛素"
       }
 
-      if (selectedItems.length === 0) {
-        showToast("請至少選擇一種餐點品項！");
-        return;
+    ]
+  },
+
+
+  {
+    category: "黃心吐司",
+    icon: "fa-bread-slice",
+
+    items: [
+
+      {
+        name: "原味吐司",
+        price: 85,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "滿滿葡萄吐司",
+        price: 95,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "亞麻仁籽吐司",
+        price: 90,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "義式香草吐司",
+        price: 95,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "芋頭愛蜜粒吐司",
+        price: 100,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "葡萄奶酥吐司",
+        price: 110,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "蜂蜜紅豆吐司",
+        price: 100,
+        diet: "蛋奶素"
+      },
+
+      {
+        name: "哈姆芝士火腿吐司",
+        price: 120,
+        diet: "葷"
       }
 
-      const submitBtn = document.getElementById("submitBtn");
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 同步中...`;
+    ]
+  },
 
-      try {
-        const docId = name.replace(/[\/\\#\?]/g, '_');
-        const roomCollectionName = `room_${currentRoom}`;
-        const docRef = doc(db, 'artifacts', appId, 'public', 'data', roomCollectionName, docId);
 
-        await setDoc(docRef, {
-          name: name,
-          items: selectedItems,
-          updatedAt: new Date().toISOString()
-        });
+  {
+    category: "加購包裝",
+    icon: "fa-box-open",
 
-        currentQuantities = {};
-        renderMenu();
-        showToast(`🎉 已成功上傳 ${name} 的點餐！`);
-      } catch (e) {
-        console.error("Save error:", e);
-        showToast("儲存失敗，請檢查網路連線");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> <span>送出並同步到雲端</span>`;
-      }
-    };
+    items: [
 
-    // 更新團購總統計畫面
-    function updateGroupSummary() {
-      const memberList = document.getElementById("ordersListMember");
-      const itemList = document.getElementById("ordersListItem");
+      {
+        name: "貝果6入手提禮盒",
+        price: 20,
+        diet: "空盒"
+      },
 
-      if (groupOrders.length === 0) {
-        const emptyHtml = `
-          <div class="text-center py-8 text-stone-400 text-sm bg-stone-50 rounded-xl border border-dashed border-stone-200">
-            <i class="fa-solid fa-cloud-sun text-3xl mb-2 text-stone-300"></i>
-            <p>房號「${currentRoom}」目前尚無人點餐</p>
-            <p class="text-xs text-stone-400 mt-1">趕快輸入名字開始點餐吧！</p>
-          </div>
-        `;
-        memberList.innerHTML = emptyHtml;
-        itemList.innerHTML = emptyHtml;
-
-        document.getElementById("subtotalAmount").innerText = "0";
-        document.getElementById("grandTotalAmount").innerText = "0";
-        document.getElementById("shippingFeeText").innerText = "$ 200";
-        updateShippingProgress(0);
-        return;
+      {
+        name: "貪吃貝狗紙袋(中)",
+        price: 7,
+        diet: "隻"
       }
 
-      let memberHtml = "";
-      let subtotal = 0;
-      let itemSummaryMap = {}; // 用於統計所有品項總數量
+    ]
+  }
 
-      // 1. 依成員統計
-      groupOrders.forEach((order) => {
-        let userTotal = 0;
-        let itemsHtml = "";
+];
 
-        if (order.items && Array.isArray(order.items)) {
-          order.items.forEach(item => {
-            const itemTotal = item.price * item.qty;
-            userTotal += itemTotal;
 
-            if (!itemSummaryMap[item.name]) {
-              itemSummaryMap[item.name] = { qty: 0, price: item.price };
-            }
-            itemSummaryMap[item.name].qty += item.qty;
+/* =========================================================
+   系統狀態
+========================================================= */
 
-            itemsHtml += `
-              <div class="flex justify-between text-xs text-stone-600">
-                <span>${item.name} × ${item.qty}</span>
-                <span>$${itemTotal}</span>
-              </div>
-            `;
-          });
-        }
+let currentUser = null;
 
-        subtotal += userTotal;
+let currentRoom = "default";
 
-        memberHtml += `
-          <div class="bg-stone-50 rounded-xl p-3 border border-stone-200/80 shadow-sm">
-            <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-stone-200">
-              <span class="font-bold text-stone-800 text-sm flex items-center gap-1.5">
-                <i class="fa-solid fa-user-tag text-xs text-amber-700"></i>${order.name}
-              </span>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-[#7A4B3A] text-sm">$${userTotal}</span>
-                <button onclick="removePersonOrder('${order.id}')" class="text-stone-400 hover:text-rose-500 text-xs px-1 transition" title="刪除此紀錄">
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </div>
-            </div>
-            <div class="space-y-1">
-              ${itemsHtml}
-            </div>
-          </div>
-        `;
-      });
+let currentQuantities = {};
 
-      memberList.innerHTML = memberHtml;
+let groupOrders = [];
 
-      // 2. 依品項統計渲染
-      let itemHtml = "";
-      for (let itemName in itemSummaryMap) {
-        const itemInfo = itemSummaryMap[itemName];
-        const itemTotal = itemInfo.price * itemInfo.qty;
-        itemHtml += `
-          <div class="flex items-center justify-between bg-amber-50/60 p-2.5 rounded-xl border border-amber-200/60 text-xs">
-            <div class="font-medium text-stone-800">
-              <span>${itemName}</span>
-              <span class="text-stone-400 text-[11px] ml-1">($${itemInfo.price})</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="font-black bg-amber-200 text-amber-900 px-2 py-0.5 rounded-md text-xs">× ${itemInfo.qty}</span>
-              <span class="font-bold text-[#7A4B3A] w-12 text-right">$${itemTotal}</span>
-            </div>
-          </div>
-        `;
-      }
-      itemList.innerHTML = itemHtml;
+let unsubscribeSnapshot = null;
 
-      // 計算運費與總價
-      let shippingFee = subtotal >= 1500 ? 0 : (subtotal > 0 ? 200 : 0);
-      let grandTotal = subtotal + shippingFee;
+let activeDietFilter = "all";
 
-      document.getElementById("subtotalAmount").innerText = subtotal;
-      document.getElementById("grandTotalAmount").innerText = grandTotal;
-      document.getElementById("shippingFeeText").innerText = shippingFee === 0 ? "免運 (滿$1500)" : `$ ${shippingFee}`;
 
-      updateShippingProgress(subtotal);
-    }
+/* =========================================================
+   初始化
+========================================================= */
 
-    function updateShippingProgress(subtotal) {
-      const bar = document.getElementById("shippingBar");
-      const hint = document.getElementById("shippingHint");
-      const badge = document.getElementById("shippingBadge");
+window.addEventListener("load", async () => {
 
-      const target = 1500;
-      let percentage = Math.min(100, Math.round((subtotal / target) * 100));
-      bar.style.width = percentage + "%";
+  const urlParams =
+    new URLSearchParams(window.location.search);
 
-      if (subtotal >= target) {
-        hint.innerText = "🎉 全團已達 $1500 免運門檻！";
-        badge.innerText = "已享免運";
-        badge.className = "text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full shadow-sm";
-      } else {
-        let diff = target - subtotal;
-        hint.innerText = `整團還差 $${diff} 即可享免運`;
-        badge.innerText = "滿 $1500 免運";
-        badge.className = "text-xs bg-white text-amber-800 font-bold px-2 py-0.5 rounded-full shadow-sm";
-      }
-    }
+  currentRoom =
+    urlParams.get("room")?.trim() || "default";
 
-    // 刪除特定成員訂單
-    window.removePersonOrder = function(docId) {
-      showModal({
-        title: "刪除點餐紀錄",
-        message: `確定要刪除「${docId}」的雲端點餐紀錄嗎？`,
-        onConfirm: async () => {
-          try {
-            const roomCollectionName = `room_${currentRoom}`;
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', roomCollectionName, docId);
-            await deleteDoc(docRef);
-            showToast(`已成功刪除 ${docId} 的點餐`);
-          } catch (e) {
-            showToast("刪除失敗，請再試一次");
-          }
-        }
-      });
-    };
+  updateRoomDisplay();
 
-    // 清空整個房間
-    window.confirmClearRoom = function() {
-      if (groupOrders.length === 0) return;
-      showModal({
-        title: "⚠️ 清空房間所有點餐",
-        message: `確定要清空團購房間「${currentRoom}」的所有點餐資料嗎？此操作無法復原。`,
-        onConfirm: async () => {
-          try {
-            const roomCollectionName = `room_${currentRoom}`;
-            for (let ord of groupOrders) {
-              const docRef = doc(db, 'artifacts', appId, 'public', 'data', roomCollectionName, ord.id);
-              await deleteDoc(docRef);
-            }
-            showToast(`已清空房間「${currentRoom}」所有資料`);
-          } catch (e) {
-            showToast("清空失敗");
-          }
-        }
-      });
-    };
+  renderMenu();
 
-    // 切換團購房間
-    window.changeRoom = function() {
-      const newRoom = prompt("請輸入團購房間名稱 / 代碼 (例如: office123):", currentRoom);
-      if (newRoom && newRoom.trim() !== "") {
-        currentRoom = newRoom.trim();
-        document.getElementById("currentRoomText").innerText = currentRoom;
-        
-        const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?room=' + encodeURIComponent(currentRoom);
-        window.history.pushState({path:newUrl}, '', newUrl);
+
+  try {
+
+    await signInAnonymously(auth);
+
+  } catch (error) {
+
+    console.error(
+      "Firebase Anonymous Login Error:",
+      error
+    );
+
+    showToast(
+      "Firebase 登入失敗，請確認匿名登入是否開啟"
+    );
+
+  }
+
+
+  onAuthStateChanged(
+    auth,
+    (user) => {
+
+      currentUser = user;
+
+      if (user) {
 
         setupRealtimeSync();
-        showToast(`已切換至團購房間：${currentRoom}`);
+
       }
-    };
 
-    // 分享邀請連結
-    window.shareRoomLink = function() {
-      const url = window.location.href;
-      copyToClipboard(url, "已複製團購邀請連結，快發給朋友吧！");
-    };
+    }
+  );
 
-    // 複製 LINE 統計文字格式
-    window.copyLineSummary = function() {
-      if (groupOrders.length === 0) {
-        showToast("目前尚無點餐資料！");
+});
+
+
+/* =========================================================
+   房間顯示
+========================================================= */
+
+function updateRoomDisplay() {
+
+  document.getElementById(
+    "currentRoomText"
+  ).innerText = currentRoom;
+
+}
+
+
+/* =========================================================
+   Firestore 即時同步
+========================================================= */
+
+function setupRealtimeSync() {
+
+  if (!currentUser) {
+    return;
+  }
+
+
+  if (unsubscribeSnapshot) {
+
+    unsubscribeSnapshot();
+
+  }
+
+
+  const ordersRef =
+    collection(
+      db,
+      "artifacts",
+      APP_ID,
+      "public",
+      "data",
+      `room_${currentRoom}`
+    );
+
+
+  unsubscribeSnapshot =
+    onSnapshot(
+
+      ordersRef,
+
+      (snapshot) => {
+
+        groupOrders = [];
+
+        snapshot.forEach(
+          (document) => {
+
+            groupOrders.push({
+
+              id: document.id,
+
+              ...document.data()
+
+            });
+
+          }
+        );
+
+
+        updateGroupSummary();
+
+      },
+
+      (error) => {
+
+        console.error(
+          "Firestore error:",
+          error
+        );
+
+        document.getElementById(
+          "syncStatus"
+        ).innerHTML =
+          "⚠️ 同步失敗";
+
+        showToast(
+          "雲端同步失敗，請檢查 Firebase"
+        );
+
+      }
+
+    );
+
+}
+
+
+/* =========================================================
+   菜單渲染
+========================================================= */
+
+window.renderMenu = function () {
+
+  const container =
+    document.getElementById(
+      "menuContainer"
+    );
+
+  const searchQuery =
+    document
+      .getElementById("searchInput")
+      .value
+      .trim()
+      .toLowerCase();
+
+
+  let html = "";
+
+
+  menuData.forEach(
+    (category) => {
+
+      const filteredItems =
+        category.items.filter(
+          (item) => {
+
+            const matchSearch =
+              item.name
+                .toLowerCase()
+                .includes(searchQuery);
+
+            const matchDiet =
+              activeDietFilter === "all" ||
+              item.diet === activeDietFilter;
+
+            return (
+              matchSearch &&
+              matchDiet
+            );
+
+          }
+        );
+
+
+      if (
+        filteredItems.length === 0
+      ) {
         return;
       }
 
-      let subtotal = 0;
-      let text = `【甜蜜點 烘焙 - 團購點餐統計】\n`;
-      text += `☁️ 團購房號：${currentRoom}\n`;
-      text += "-------------------------\n";
 
-      groupOrders.forEach(ord => {
-        let userTotal = 0;
-        if (ord.items && Array.isArray(ord.items)) {
-          userTotal = ord.items.reduce((sum, i) => sum + (i.price * i.qty), 0);
-        }
-        subtotal += userTotal;
-        text += `👤 ${ord.name} [小計 $${userTotal}]\n`;
-        if (ord.items) {
-          ord.items.forEach(item => {
-            text += `   • ${item.name} × ${item.qty}\n`;
-          });
-        }
-        text += "\n";
-      });
+      html += `
 
-      let itemSummaryMap = {};
-      groupOrders.forEach(ord => {
-        if (ord.items) {
-          ord.items.forEach(i => {
-            itemSummaryMap[i.name] = (itemSummaryMap[i.name] || 0) + i.qty;
-          });
-        }
-      });
+      <div
+        class="bg-white
+               rounded-2xl
+               p-5
+               shadow-sm
+               border border-stone-200"
+      >
 
-      text += "📦 【店家下單品項彙整】\n";
-      for (let itemName in itemSummaryMap) {
-        text += `   • ${itemName} ： ${itemSummaryMap[itemName]} 個\n`;
+        <h3
+          class="font-bold
+                 text-lg
+                 text-[#7A4B3A]
+                 mb-3
+                 flex
+                 items-center
+                 gap-2
+                 border-b
+                 border-stone-100
+                 pb-2"
+        >
+
+          <i
+            class="fa-solid
+                   ${category.icon}
+                   text-amber-600"
+          ></i>
+
+          ${category.category}
+
+        </h3>
+
+
+        <div
+          class="divide-y
+                 divide-stone-100"
+        >
+      `;
+
+
+      filteredItems.forEach(
+        (item) => {
+
+          const qty =
+            currentQuantities[item.name] || 0;
+
+          const dietColor =
+            getDietBadgeColor(
+              item.diet
+            );
+
+
+          html += `
+
+          <div
+            class="py-3
+                   flex
+                   items-center
+                   justify-between
+                   gap-2"
+          >
+
+            <div class="flex-grow">
+
+              <div
+                class="flex
+                       items-center
+                       gap-2
+                       flex-wrap"
+              >
+
+                <span
+                  class="font-medium
+                         text-stone-800
+                         text-sm
+                         sm:text-base"
+                >
+                  ${escapeHtml(item.name)}
+                </span>
+
+                <span
+                  class="text-[10px]
+                         px-2
+                         py-0.5
+                         rounded-full
+                         font-medium
+                         ${dietColor}"
+                >
+                  ${item.diet}
+                </span>
+
+              </div>
+
+              <div
+                class="text-xs
+                       text-amber-800
+                       font-semibold
+                       mt-0.5"
+              >
+                $ ${item.price}
+              </div>
+
+            </div>
+
+
+            <div
+              class="flex
+                     items-center
+                     space-x-1.5
+                     bg-stone-100
+                     rounded-lg
+                     p-1
+                     border
+                     border-stone-200"
+            >
+
+              <button
+                onclick="changeQtyByIndex(
+                  ${getItemIndex(item.name)},
+                  -1
+                )"
+                class="w-7
+                       h-7
+                       bg-white
+                       text-stone-700
+                       hover:bg-stone-200
+                       rounded-md
+                       font-bold
+                       shadow-sm"
+              >
+                −
+              </button>
+
+
+              <span
+                class="w-8
+                       text-center
+                       text-sm
+                       font-bold"
+              >
+                ${qty}
+              </span>
+
+
+              <button
+                onclick="changeQtyByIndex(
+                  ${getItemIndex(item.name)},
+                  1
+                )"
+                class="w-7
+                       h-7
+                       bg-[#7A4B3A]
+                       text-white
+                       hover:bg-[#60392B]
+                       rounded-md
+                       font-bold
+                       shadow-sm"
+              >
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+          `;
+
+        }
+      );
+
+
+      html += `
+
+        </div>
+
+      </div>
+
+      `;
+
+    }
+  );
+
+
+  if (!html) {
+
+    html = `
+
+      <div
+        class="bg-white
+               rounded-2xl
+               p-8
+               text-center
+               text-stone-400"
+      >
+
+        <i
+          class="fa-solid
+                 fa-magnifying-glass
+                 text-3xl
+                 mb-2"
+        ></i>
+
+        <p>
+          找不到符合條件的品項
+        </p>
+
+      </div>
+
+    `;
+
+  }
+
+
+  container.innerHTML = html;
+
+  updateCurrentPersonTotal();
+
+};
+
+
+/* =========================================================
+   品項索引
+========================================================= */
+
+function getItemIndex(name) {
+
+  let index = 0;
+
+
+  for (
+    const category of menuData
+  ) {
+
+    for (
+      const item of category.items
+    ) {
+
+      if (
+        item.name === name
+      ) {
+
+        return index;
+
       }
 
-      let shippingFee = subtotal >= 1500 ? 0 : 200;
-      let grandTotal = subtotal + shippingFee;
+      index++;
 
-      text += "-------------------------\n";
-      text += `💰 餐點總金額：$${subtotal}\n`;
-      text += `🚚 冷凍宅配運費：$${shippingFee} ${subtotal >= 1500 ? '(已達$1500免運)' : ''}\n`;
-      text += `🎯 整筆結算金額：$${grandTotal}\n`;
+    }
 
-      copyToClipboard(text, "已複製 LINE 團購統計文字！");
-    };
+  }
 
-    // 複製工具函式
-    function copyToClipboard(text, successMsg) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(successMsg);
-        }).catch(() => {
-          fallbackCopy(text, successMsg);
+
+  return -1;
+
+}
+
+
+/* =========================================================
+   依索引調整數量
+========================================================= */
+
+window.changeQtyByIndex =
+function (
+  index,
+  delta
+) {
+
+  const allItems = [];
+
+
+  menuData.forEach(
+    (category) => {
+
+      category.items.forEach(
+        (item) => {
+
+          allItems.push(item);
+
+        }
+      );
+
+    }
+  );
+
+
+  const item =
+    allItems[index];
+
+
+  if (!item) {
+    return;
+  }
+
+
+  let current =
+    currentQuantities[item.name] || 0;
+
+
+  current += delta;
+
+
+  if (current <= 0) {
+
+    delete currentQuantities[
+      item.name
+    ];
+
+  } else {
+
+    currentQuantities[
+      item.name
+    ] = current;
+
+  }
+
+
+  renderMenu();
+
+};
+
+
+/* =========================================================
+   個人金額
+========================================================= */
+
+function updateCurrentPersonTotal() {
+
+  let total = 0;
+
+
+  Object.keys(
+    currentQuantities
+  ).forEach(
+    (itemName) => {
+
+      const price =
+        getItemPrice(itemName);
+
+      total +=
+        price *
+        currentQuantities[itemName];
+
+    }
+  );
+
+
+  document.getElementById(
+    "currentPersonTotal"
+  ).innerText = total;
+
+}
+
+
+/* =========================================================
+   找價格
+========================================================= */
+
+function getItemPrice(
+  itemName
+) {
+
+  for (
+    const category of menuData
+  ) {
+
+    for (
+      const item of category.items
+    ) {
+
+      if (
+        item.name === itemName
+      ) {
+
+        return item.price;
+
+      }
+
+    }
+
+  }
+
+
+  return 0;
+
+}
+
+
+/* =========================================================
+   素食標籤顏色
+========================================================= */
+
+function getDietBadgeColor(
+  diet
+) {
+
+  switch (diet) {
+
+    case "奶素":
+      return "bg-emerald-100 text-emerald-800";
+
+    case "蛋奶素":
+      return "bg-amber-100 text-amber-800";
+
+    case "五辛素":
+      return "bg-purple-100 text-purple-800";
+
+    case "葷":
+      return "bg-rose-100 text-rose-800";
+
+    default:
+      return "bg-stone-100 text-stone-600";
+
+  }
+
+}
+
+
+/* =========================================================
+   搜尋
+========================================================= */
+
+window.filterMenu =
+function () {
+
+  renderMenu();
+
+};
+
+
+/* =========================================================
+   素食篩選
+========================================================= */
+
+window.filterDiet =
+function (
+  diet
+) {
+
+  activeDietFilter =
+    diet;
+
+
+  document
+    .querySelectorAll(
+      ".diet-btn"
+    )
+    .forEach(
+      (button) => {
+
+        const active =
+          button.dataset.diet === diet;
+
+
+        if (active) {
+
+          button.classList.add(
+            "bg-[#7A4B3A]",
+            "text-white"
+          );
+
+          button.classList.remove(
+            "bg-stone-100",
+            "text-stone-600"
+          );
+
+        } else {
+
+          button.classList.remove(
+            "bg-[#7A4B3A]",
+            "text-white"
+          );
+
+          button.classList.add(
+            "bg-stone-100",
+            "text-stone-600"
+          );
+
+        }
+
+      }
+    );
+
+
+  renderMenu();
+
+};
+
+
+/* =========================================================
+   送出訂單
+========================================================= */
+
+window.submitPersonOrder =
+async function () {
+
+  if (!currentUser) {
+
+    showToast(
+      "雲端連線中，請稍後再試..."
+    );
+
+    return;
+
+  }
+
+
+  const nameInput =
+    document.getElementById(
+      "userName"
+    );
+
+
+  const name =
+    nameInput.value.trim();
+
+
+  if (!name) {
+
+    showToast(
+      "請輸入您的姓名 / 稱呼！"
+    );
+
+    nameInput.focus();
+
+    return;
+
+  }
+
+
+  const selectedItems = [];
+
+
+  Object.keys(
+    currentQuantities
+  ).forEach(
+    (itemName) => {
+
+      const qty =
+        currentQuantities[itemName];
+
+
+      if (qty > 0) {
+
+        selectedItems.push({
+
+          name: itemName,
+
+          price:
+            getItemPrice(itemName),
+
+          qty: qty
+
         });
-      } else {
-        fallbackCopy(text, successMsg);
+
       }
-    }
 
-    function fallbackCopy(text, successMsg) {
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.position = "fixed";
-      textArea.style.left = "-9999px";
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        showToast("複製失敗，請手動複製");
+    }
+  );
+
+
+  if (
+    selectedItems.length === 0
+  ) {
+
+    showToast(
+      "請至少選擇一種餐點！"
+    );
+
+    return;
+
+  }
+
+
+  const button =
+    document.getElementById(
+      "submitBtn"
+    );
+
+
+  button.disabled = true;
+
+  button.innerHTML = `
+
+    <i
+      class="fa-solid
+             fa-spinner
+             fa-spin"
+    ></i>
+
+    同步中...
+
+  `;
+
+
+  try {
+
+    /*
+      用名字作為 ID。
+      同一個人重新送出，
+      就會更新原本訂單。
+    */
+
+    const documentId =
+      createSafeDocumentId(name);
+
+
+    const orderRef =
+      doc(
+        db,
+        "artifacts",
+        APP_ID,
+        "public",
+        "data",
+        `room_${currentRoom}`,
+        documentId
+      );
+
+
+    await setDoc(
+      orderRef,
+      {
+
+        name: name,
+
+        items: selectedItems,
+
+        updatedAt:
+          new Date().toISOString()
+
       }
-      document.body.removeChild(textArea);
+    );
+
+
+    currentQuantities = {};
+
+
+    renderMenu();
+
+
+    showToast(
+      `🎉 ${name} 的點餐已同步！`
+    );
+
+
+  } catch (error) {
+
+    console.error(
+      "儲存訂單失敗:",
+      error
+    );
+
+
+    showToast(
+      "儲存失敗，請確認 Firebase 設定"
+    );
+
+
+  } finally {
+
+    button.disabled = false;
+
+
+    button.innerHTML = `
+
+      <i
+        class="fa-solid
+               fa-cloud-arrow-up"
+      ></i>
+
+      <span>
+        送出並同步到雲端
+      </span>
+
+    `;
+
+  }
+
+};
+
+
+/* =========================================================
+   建立安全文件 ID
+========================================================= */
+
+function createSafeDocumentId(
+  name
+) {
+
+  return name
+    .replace(
+      /[\/\\#\?\[\]]/g,
+      "_"
+    )
+    .substring(
+      0,
+      100
+    );
+
+}
+
+
+/* =========================================================
+   更新團購總覽
+========================================================= */
+
+function updateGroupSummary() {
+
+  const container =
+    document.getElementById(
+      "ordersList"
+    );
+
+
+  if (
+    groupOrders.length === 0
+  ) {
+
+    container.innerHTML = `
+
+      <div
+        class="text-center
+               py-8
+               text-stone-400
+               text-sm"
+      >
+
+        <i
+          class="fa-solid
+                 fa-cloud-sun
+                 text-3xl
+                 mb-2
+                 text-stone-300"
+        ></i>
+
+        <p>
+          房號「${escapeHtml(currentRoom)}」
+          目前尚無人點餐
+        </p>
+
+      </div>
+
+    `;
+
+
+    document.getElementById(
+      "subtotalAmount"
+    ).innerText = "0";
+
+
+    document.getElementById(
+      "grandTotalAmount"
+    ).innerText = "0";
+
+
+    document.getElementById(
+      "shippingFeeText"
+    ).innerText = "$ 0";
+
+
+    updateShippingProgress(0);
+
+    return;
+
+  }
+
+
+  let html = "";
+
+  let subtotal = 0;
+
+
+  groupOrders.forEach(
+    (order) => {
+
+      let userTotal = 0;
+
+      let itemsHtml = "";
+
+
+      if (
+        Array.isArray(order.items)
+      ) {
+
+        order.items.forEach(
+          (item) => {
+
+            const itemTotal =
+              item.price *
+              item.qty;
+
+
+            userTotal +=
+              itemTotal;
+
+
+            itemsHtml += `
+
+              <div
+                class="flex
+                       justify-between
+                       text-xs
+                       text-stone-600"
+              >
+
+                <span>
+                  ${escapeHtml(item.name)}
+                  × ${item.qty}
+                </span>
+
+                <span>
+                  $${itemTotal}
+                </span>
+
+              </div>
+
+            `;
+
+          }
+        );
+
+      }
+
+
+      subtotal +=
+        userTotal;
+
+
+      html += `
+
+        <div
+          class="bg-stone-50
+                 rounded-xl
+                 p-3
+                 border border-stone-200"
+        >
+
+          <div
+            class="flex
+                   justify-between
+                   items-center
+                   mb-2
+                   pb-1
+                   border-b
+                   border-stone-200"
+          >
+
+            <span
+              class="font-bold
+                     text-stone-800
+                     text-sm"
+            >
+
+              <i
+                class="fa-solid
+                       fa-user
+                       text-xs
+                       text-amber-700
+                       mr-1"
+              ></i>
+
+              ${escapeHtml(order.name)}
+
+            </span>
+
+
+            <div
+              class="flex
+                     items-center
+                     gap-2"
+            >
+
+              <span
+                class="font-bold
+                       text-[#7A4B3A]
+                       text-sm"
+              >
+                $${userTotal}
+              </span>
+
+
+              <button
+                onclick="removePersonOrder(
+                  '${escapeHtml(order.id)}'
+                )"
+                class="text-stone-400
+                       hover:text-red-500
+                       text-xs
+                       px-1"
+                title="刪除"
+              >
+
+                <i
+                  class="fa-solid
+                         fa-trash-can"
+                ></i>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="space-y-1">
+
+            ${itemsHtml}
+
+          </div>
+
+        </div>
+
+      `;
+
+    }
+  );
+
+
+  container.innerHTML =
+    html;
+
+
+  const shippingFee =
+    subtotal >= FREE_SHIPPING
+      ? 0
+      : SHIPPING_FEE;
+
+
+  const grandTotal =
+    subtotal +
+    shippingFee;
+
+
+  document.getElementById(
+    "subtotalAmount"
+  ).innerText =
+    subtotal;
+
+
+  document.getElementById(
+    "grandTotalAmount"
+  ).innerText =
+    grandTotal;
+
+
+  document.getElementById(
+    "shippingFeeText"
+  ).innerText =
+    shippingFee === 0
+      ? "免運 (滿$1500)"
+      : `$ ${shippingFee}`;
+
+
+  updateShippingProgress(
+    subtotal
+  );
+
+}
+
+
+/* =========================================================
+   運費進度
+========================================================= */
+
+function updateShippingProgress(
+  subtotal
+) {
+
+  const bar =
+    document.getElementById(
+      "shippingBar"
+    );
+
+  const hint =
+    document.getElementById(
+      "shippingHint"
+    );
+
+  const badge =
+    document.getElementById(
+      "shippingBadge"
+    );
+
+
+  const percentage =
+    Math.min(
+      100,
+      Math.round(
+        (
+          subtotal /
+          FREE_SHIPPING
+        ) * 100
+      )
+    );
+
+
+  bar.style.width =
+    percentage + "%";
+
+
+  if (
+    subtotal >= FREE_SHIPPING
+  ) {
+
+    hint.innerText =
+      "🎉 全團已達免運門檻！";
+
+
+    badge.innerText =
+      "已享免運";
+
+
+    badge.className =
+      "text-xs bg-emerald-100 " +
+      "text-emerald-800 " +
+      "font-bold px-2 py-0.5 " +
+      "rounded-full";
+
+  } else {
+
+    const difference =
+      FREE_SHIPPING -
+      subtotal;
+
+
+    hint.innerText =
+      `整團還差 $${difference} 即可享免運`;
+
+
+    badge.innerText =
+      "滿 $1500 免運";
+
+
+    badge.className =
+      "text-xs bg-white " +
+      "text-amber-800 " +
+      "font-bold px-2 py-0.5 " +
+      "rounded-full";
+
+  }
+
+}
+
+
+/* =========================================================
+   刪除單人訂單
+========================================================= */
+
+window.removePersonOrder =
+async function (
+  documentId
+) {
+
+  if (!currentUser) {
+    return;
+  }
+
+
+  const order =
+    groupOrders.find(
+      (item) =>
+        item.id === documentId
+    );
+
+
+  const name =
+    order?.name ||
+    documentId;
+
+
+  if (
+    !confirm(
+      `確定要刪除「${name}」的點餐紀錄嗎？`
+    )
+  ) {
+
+    return;
+
+  }
+
+
+  try {
+
+    await deleteDoc(
+
+      doc(
+        db,
+        "artifacts",
+        APP_ID,
+        "public",
+        "data",
+        `room_${currentRoom}`,
+        documentId
+      )
+
+    );
+
+
+    showToast(
+      `已刪除 ${name} 的點餐`
+    );
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    showToast(
+      "刪除失敗"
+    );
+
+  }
+
+};
+
+
+/* =========================================================
+   清空房間
+========================================================= */
+
+window.clearRoomOrders =
+async function () {
+
+  if (!currentUser) {
+    return;
+  }
+
+
+  if (
+    groupOrders.length === 0
+  ) {
+
+    showToast(
+      "目前沒有訂單"
+    );
+
+    return;
+
+  }
+
+
+  if (
+    !confirm(
+      `⚠️ 確定要清空團購房間「${currentRoom}」的所有訂單嗎？`
+    )
+  ) {
+
+    return;
+
+  }
+
+
+  try {
+
+    for (
+      const order of groupOrders
+    ) {
+
+      await deleteDoc(
+
+        doc(
+          db,
+          "artifacts",
+          APP_ID,
+          "public",
+          "data",
+          `room_${currentRoom}`,
+          order.id
+        )
+
+      );
+
     }
 
-    // 自訂 Modal 觸發器
-    function showModal({ title, message, onConfirm }) {
-      const modal = document.getElementById("customModal");
-      const modalContent = document.getElementById("modalContent");
-      document.getElementById("modalTitle").innerHTML = title;
-      document.getElementById("modalMessage").innerText = message;
 
-      modal.classList.remove("opacity-0", "pointer-events-none");
-      modalContent.classList.remove("scale-95");
-      modalContent.classList.add("scale-100");
+    showToast(
+      `已清空房間「${currentRoom}」`
+    );
 
-      const confirmBtn = document.getElementById("modalConfirmBtn");
-      const cancelBtn = document.getElementById("modalCancelBtn");
 
-      const closeHandler = () => {
-        modal.classList.add("opacity-0", "pointer-events-none");
-        modalContent.classList.add("scale-95");
-        modalContent.classList.remove("scale-100");
-        confirmBtn.removeEventListener("click", confirmHandler);
-        cancelBtn.removeEventListener("click", closeHandler);
-      };
+  } catch (error) {
 
-      const confirmHandler = () => {
-        onConfirm();
-        closeHandler();
-      };
+    console.error(error);
 
-      confirmBtn.addEventListener("click", confirmHandler);
-      cancelBtn.addEventListener("click", closeHandler);
+    showToast(
+      "清空失敗"
+    );
+
+  }
+
+};
+
+
+/* =========================================================
+   切換團購房間
+========================================================= */
+
+window.changeRoom =
+function () {
+
+  const newRoom =
+    prompt(
+      "請輸入團購房間名稱 / 代碼\n例如：office123",
+      currentRoom
+    );
+
+
+  if (
+    !newRoom ||
+    !newRoom.trim()
+  ) {
+
+    return;
+
+  }
+
+
+  currentRoom =
+    newRoom.trim();
+
+
+  updateRoomDisplay();
+
+
+  const newUrl =
+    window.location.pathname +
+    "?room=" +
+    encodeURIComponent(
+      currentRoom
+    );
+
+
+  window.history.pushState(
+    {},
+    "",
+    newUrl
+  );
+
+
+  setupRealtimeSync();
+
+
+  showToast(
+    `已切換至團購房間：${currentRoom}`
+  );
+
+};
+
+
+/* =========================================================
+   LINE 彙整
+========================================================= */
+
+window.copyLineSummary =
+function () {
+
+  if (
+    groupOrders.length === 0
+  ) {
+
+    showToast(
+      "目前尚無點餐資料！"
+    );
+
+    return;
+
+  }
+
+
+  let subtotal = 0;
+
+
+  let text =
+    `【甜蜜點 烘焙 - 團購統計 (${currentRoom})】\n`;
+
+  text +=
+    "-------------------------\n";
+
+
+  groupOrders.forEach(
+    (order) => {
+
+      let userTotal = 0;
+
+
+      if (
+        Array.isArray(order.items)
+      ) {
+
+        order.items.forEach(
+          (item) => {
+
+            userTotal +=
+              item.price *
+              item.qty;
+
+          }
+        );
+
+      }
+
+
+      subtotal +=
+        userTotal;
+
+
+      text +=
+        `👤 ${order.name} ` +
+        `[小計 $${userTotal}]\n`;
+
+
+      if (
+        Array.isArray(order.items)
+      ) {
+
+        order.items.forEach(
+          (item) => {
+
+            text +=
+              `   • ${item.name} × ${item.qty}\n`;
+
+          }
+        );
+
+      }
+
+
+      text += "\n";
+
     }
+  );
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toastMsg").innerText = msg;
-      toast.classList.remove("opacity-0", "pointer-events-none", "translate-y-2");
-      setTimeout(() => {
-        toast.classList.add("opacity-0", "pointer-events-none", "translate-y-2");
-      }, 2500);
-    }
-  </script>
+
+  const shippingFee =
+    subtotal >= FREE_SHIPPING
+      ? 0
+      : SHIPPING_FEE;
+
+
+  const grandTotal =
+    subtotal +
+    shippingFee;
+
+
+  text +=
+    "-------------------------\n";
+
+  text +=
+    `💰 餐點小計：$${subtotal}\n`;
+
+  text +=
+    `🚚 冷凍運費：$${shippingFee}`;
+
+  if (
+    shippingFee === 0
+  ) {
+
+    text +=
+      "（已達 $1500 免運）";
+
+  }
+
+  text += "\n";
+
+
+  text +=
+    `🎯 整筆總金額：$${grandTotal}\n`;
+
+
+  navigator.clipboard
+    .writeText(text)
+
+    .then(
+      () => {
+
+        showToast(
+          "已複製 LINE 團購統計格式！"
+        );
+
+      }
+    )
+
+    .catch(
+      () => {
+
+        showToast(
+          "複製失敗，請手動複製"
+        );
+
+      }
+    );
+
+};
+
+
+/* =========================================================
+   HTML 安全處理
+========================================================= */
+
+function escapeHtml(
+  text
+) {
+
+  return String(text)
+
+    .replace(
+      /&/g,
+      "&amp;"
+    )
+
+    .replace(
+      /</g,
+      "&lt;"
+    )
+
+    .replace(
+      />/g,
+      "&gt;"
+    )
+
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+
+    .replace(
+      /'/g,
+      "&#039;"
+    );
+
+}
+
+
+/* =========================================================
+   Toast
+========================================================= */
+
+function showToast(
+  message
+) {
+
+  const toast =
+    document.getElementById(
+      "toast"
+    );
+
+
+  document.getElementById(
+    "toastMsg"
+  ).innerText =
+    message;
+
+
+  toast.classList.remove(
+    "opacity-0",
+    "pointer-events-none"
+  );
+
+
+  setTimeout(
+    () => {
+
+      toast.classList.add(
+        "opacity-0",
+        "pointer-events-none"
+      );
+
+    },
+    2500
+  );
+
+}
+
+</script>
+
 </body>
 </html>
